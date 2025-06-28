@@ -1,0 +1,51 @@
+id,nombre,apellido,email,telefono,direccion,imagen,rango,activo,password
+1,Michelle,Sanchez,michelle.sanchez@empleados.com,9713114314,"068 Schneider Path Suite 925, East Anthony, MA 04440",1.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+2,Lindsey,Ward,lindsey.ward@empleados.com,4026954368,"PSC 2893, Box 0145, APO AP 35635",2.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+3,Tiffany,Ochoa,tiffany.ochoa@empleados.com,5095758738,"764 Keller Islands Apt. 745, Robertstad, MS 43277",3.jpg,ventas,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+4,Ariel,Davis,ariel.davis@empleados.com,4911916081,"5850 Jeffrey Locks, Amyport, HI 52911",4.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+5,Thomas,Garner,thomas.garner@empleados.com,1574677755,"772 Jeffery Road, West Meganfort, MS 68652",5.jpg,moderador,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+6,Kimberly,Brooks,kimberly.brooks@empleados.com,4356372432,"391 Rivas Islands Suite 102, Kimberg, LA 19874",6.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+7,Hunter,Jackson,hunter.jackson@empleados.com,4041142488,"244 Miller Streets Apt. 907, Baileyside, OH 89316",7.jpg,moderador,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+8,Robert,Olson,robert.olson@empleados.com,5241849587,"425 Jessica Alley Suite 251, Bakerhaven, MA 85367",8.jpg,ventas,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+9,Lisa,Howard,lisa.howard@empleados.com,4540591179,"9732 Anthony Crest, Anthonyside, MD 21199",9.jpg,admin,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+10,Christopher,Rodriguez,christopher.rodriguez@empleados.com,0087856197,"24479 Kathryn Junctions, West Jonathan, MI 89587",10.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+11,Benjamin,Briggs,benjamin.briggs@empleados.com,7551383673,"9070 Samantha Turnpike, Scottmouth, NH 49960",11.jpg,ventas,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+12,Lee,Craig,lee.craig@empleados.com,9038276757,"482 Daniel Pines, Dylanstad, MO 86696",12.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+13,Marc,Alexander,marc.alexander@empleados.com,5486600764,"936 Moore Expressway, East Ronnie, CO 39013",13.jpg,ventas,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+14,Tracey,Robinson,tracey.robinson@empleados.com,6269852264,"4770 Lee Tunnel, North Tiffanyland, NM 28282",14.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+15,Nicolas,Murray,nicolas.murray@empleados.com,1170809172,"3907 Williamson Overpass, Crossshire, AZ 50379",15.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+16,Dean,Fuller,dean.fuller@empleados.com,6865413114,"353 Chen Circle, Antonioborough, MD 81103",16.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+17,Rachel,Hensley,rachel.hensley@empleados.com,2273088584,"2290 Michael Throughway Apt. 453, Collinsmouth, WI 09661",17.jpg,ventas,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+18,Joseph,Johnson,joseph.johnson@empleados.com,0735254507,"0005 Young Squares Suite 732, Dakotabury, HI 15202",18.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+19,Adam,Wood,adam.wood@empleados.com,1733409223,"30484 Davenport Glens Suite 381, New Deborah, KY 60287",19.jpg,ventas,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+20,Craig,Jones,craig.jones@empleados.com,3803713476,"102 Brooks Gardens Suite 504, Berryton, MT 37675",20.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+21,Richard,Wright,richard.wright@empleados.com,6827339982,"80671 Jordan Inlet, Port Brucefort, MI 73311",21.jpg,moderador,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+22,Eric,Bender,eric.bender@empleados.com,7000697143,"368 Cross Drive, South Michaelmouth, WA 65680",22.jpg,moderador,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+23,Courtney,Hansen,courtney.hansen@empleados.com,5311855765,"5920 Scott Cliff Apt. 904, West Stephaniehaven, AK 72007",23.jpg,admin,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+24,Dominic,Mckinney,dominic.mckinney@empleados.com,8104541282,"59307 Sandra Hills Suite 285, Port Jessicashire, SC 46493",24.jpg,moderador,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+25,Mark,Rodriguez,mark.rodriguez@empleados.com,7538502579,"81229 Davenport Flats, Port Jillianstad, IA 69830",25.jpg,ventas,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+26,Donald,Williams,donald.williams@empleados.com,6214756312,"729 Mary Fall, New Bryce, NC 20222",26.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+27,Heather,Savage,heather.savage@empleados.com,5846182884,"USS Poole, FPO AP 36751",27.jpg,ventas,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+28,Christopher,Singleton,christopher.singleton@empleados.com,6961795543,"789 Robert Parks Apt. 931, New Courtney, CT 76276",28.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+29,Kelly,Blake,kelly.blake@empleados.com,9617862387,"9812 Campbell Cape Apt. 261, Amyburgh, OH 17359",29.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+30,Jeremy,Coleman,jeremy.coleman@empleados.com,4057095782,"3052 Joanne Row Suite 145, South Rosetown, CO 77025",30.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+31,Lisa,Johnson,lisa.johnson@empleados.com,7095764895,"75138 Antonio Heights Suite 581, Bondside, NY 31089",31.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+32,Charles,Odom,charles.odom@empleados.com,0174834787,"819 Michael Valleys Suite 996, West Alicia, MI 74684",32.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+33,Lauren,Bauer,lauren.bauer@empleados.com,7922815528,"4880 Megan Fords, Trantown, TN 16918",33.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+34,Keith,Dominguez,keith.dominguez@empleados.com,7158454081,"450 Ellis Pike, Johnville, MD 68639",34.jpg,admin,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+35,Matthew,Ware,matthew.ware@empleados.com,1958387695,"PSC 4896, Box 6177, APO AA 94472",35.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+36,James,Zavala,james.zavala@empleados.com,3226278329,"03472 Lawrence Meadows, West Whitneymouth, IL 27497",36.jpg,moderador,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+37,Misty,Mitchell,misty.mitchell@empleados.com,6092450913,"89886 Banks Gardens Apt. 167, East Chris, VA 82699",37.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+38,Alexandra,Flores,alexandra.flores@empleados.com,1267037213,"44556 Jeanette Stravenue Suite 958, Lake Daltonshire, SC 71747",38.jpg,ventas,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+39,Elizabeth,Cameron,elizabeth.cameron@empleados.com,6876091102,"9630 Keller Ports, Andreachester, VA 70308",39.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+40,Loretta,Smith,loretta.smith@empleados.com,8777820555,"USNS Harvey, FPO AA 44996",40.jpg,ventas,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+41,Kyle,Patton,kyle.patton@empleados.com,8888192241,"3645 Matthew Street, South Sethfort, CT 74111",41.jpg,moderador,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+42,Amy,Delgado,amy.delgado@empleados.com,7531541639,"514 Timothy Passage, Lake Mariatown, IA 83081",42.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+43,Morgan,Jackson,morgan.jackson@empleados.com,6927533572,"77509 Peggy Greens, Lake Davidside, GA 64849",43.jpg,moderador,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+44,Kent,Patrick,kent.patrick@empleados.com,5827793945,"70139 Rogers Islands, West Jeffrey, SD 10751",44.jpg,ventas,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+45,David,Lee,david.lee@empleados.com,8308347339,"984 Henry Place, North Kimville, ME 35856",45.jpg,ventas,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+46,Benjamin,Cantrell,benjamin.cantrell@empleados.com,4864050182,"492 Foster Locks, West Lindseyland, DE 52090",46.jpg,ventas,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+47,Erin,Hernandez,erin.hernandez@empleados.com,6642086797,"84376 Judy Mountain Suite 144, Lake Jeremiah, KS 38759",47.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+48,Kyle,Henry,kyle.henry@empleados.com,6718561299,"3291 Parker Stravenue Apt. 821, West Glen, NE 64907",48.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+49,Kristin,Miller,kristin.miller@empleados.com,5560087213,"236 Bray Trafficway, Kristineshire, CA 80065",49.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
+50,Brittany,Cooper,brittany.cooper@empleados.com,9607063227,"2049 Webb Crescent Suite 346, Port Brookeshire, WV 09343",50.jpg,admin,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
