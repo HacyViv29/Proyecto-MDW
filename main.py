@@ -10,8 +10,8 @@ app = FastAPI(
 )
 
 # Inclusión de los routers
-app.include_router(create.create)
 app.include_router(read.read)
+app.include_router(create.create)
 app.include_router(update.update)
 app.include_router(delete.delete)
 app.include_router(login_auth.login_auth)

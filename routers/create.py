@@ -2,7 +2,7 @@
 from fastapi import APIRouter, HTTPException, status
 from schemas.productos import Producto
 from schemas.empleados import Usuario
-from data.database import lista_empleados, lista_productos
+from data.database import lista_articulos, lista_empleados
 
 # Instancia del router
 create = APIRouter()
@@ -10,7 +10,7 @@ create = APIRouter()
 # Añadir Producto
 @create.post("/productos", tags=["Agregar Producto"])
 async def post_new_producto(producto: Producto):
-    found = lista_productos.find_one({"id": producto.id})
+    found = lista_articulos.find_one({"id": producto.id})
     
     if found:
         raise HTTPException(
@@ -18,7 +18,7 @@ async def post_new_producto(producto: Producto):
             detail={"message": f"El producto con el id {producto.id} ya existe."}
         )
     else:
-        lista_productos.insert_one(producto.dict())
+        lista_articulos.insert_one(producto.dict())
         raise HTTPException(
             status_code=status.HTTP_201_CREATED,
             detail={"message": f"Producto {producto.nombre} con id {producto.id} añadido exitosamente."}
