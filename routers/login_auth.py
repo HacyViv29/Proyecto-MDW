@@ -1,5 +1,5 @@
 # Importaciones
-from fastapi import APIRouter, Depends, HTTPException, status, requests, Response
+from fastapi import APIRouter, Depends, HTTPException, status, Request, Response
 from fastapi import Cookie
 from fastapi.responses import JSONResponse
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
@@ -63,7 +63,7 @@ async def current_user(usuario: Usuario = Depends(auth_usuario)):
 
 ##################### Endpoint de Login #####################
 @login_auth.post("/login", tags=["Auntenticación del Login"])
-async def login_user(form: OAuth2PasswordRequestForm = Depends()):
+async def login_user(response: Response, form: OAuth2PasswordRequestForm = Depends()):
     usuarios = buscar_usuario_bd(form.username)
     
     if not usuarios:
@@ -82,16 +82,31 @@ async def login_user(form: OAuth2PasswordRequestForm = Depends()):
     expire = datetime.utcnow() + TK_EXPIRES
     
     access_token = {"sub": usuarios.correo, "exp": expire}
+    jwt_token = jwt.encode(access_token, SECRET, algorithm=ALG)
     
-    return {
-        "access_token": jwt.encode(access_token, SECRET, algorithm=ALG),
-        "token_type": "bearer"
-    }
+    # Guardar el token en una cookie con HttpOnly
+    res = JSONResponse(
+        status_code=status.HTTP_200_OK,
+        content={"message": "Inicio de sesión exitoso"}
+    )
+    res.set_cookie(
+        key="token_cookie",
+        value=jwt_token,
+        httponly=True,
+        max_age=TK_DURACION * 60,
+        expires=TK_DURACION * 60,
+        samesite="Lax",
+        path="/",
+    )
+    return res
 
 # Endpoint para obtener el usuario actual
 @login_auth.get("/me", response_model=Usuario, tags=["Auntenticación del Login"])
-async def get_usuario_actual(request: requests.Request, token_cookie: str | None = Cookie(None)):
+async def get_usuario_actual(request: Request, token_cookie: str | None = Cookie(None)):
     auth_header = request.headers.get("Authorization")
+    print("Authorization header:", auth_header)
+    print("Token cookie:", token_cookie)
+
     token = None
     
     # Verificar si el token está en la cabecera o en la cookie
@@ -134,7 +149,7 @@ async def get_usuario_actual(request: requests.Request, token_cookie: str | None
 # Endpoint para cerrar sesión
 @login_auth.post("/logout", tags=["Auntenticación del Login"])
 async def logout_user(response: Response):
-    response.delete_cookie("token")
+    response.delete_cookie("token_cookie", path="/")
     return JSONResponse(
         status_code=status.HTTP_200_OK,
         content={"message": "Sesión cerrada correctamente"}

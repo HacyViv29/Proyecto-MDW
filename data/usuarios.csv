@@ -1,4 +1,4 @@
-id,nombre,apellido,email,telefono,direccion,imagen,rango,activo,password
+id,nombre,apellido,correo,telefono,direccion,imagen,rango,activo,password
 1,Michelle,Sanchez,michelle.sanchez@empleados.com,9713114314,"068 Schneider Path Suite 925, East Anthony, MA 04440",1.jpg,moderador,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
 2,Lindsey,Ward,lindsey.ward@empleados.com,4026954368,"PSC 2893, Box 0145, APO AP 35635",2.jpg,admin,True,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
 3,Tiffany,Ochoa,tiffany.ochoa@empleados.com,5095758738,"764 Keller Islands Apt. 745, Robertstad, MS 43277",3.jpg,ventas,False,$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2
