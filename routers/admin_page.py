@@ -17,13 +17,19 @@ async def get_admin_page(request: Request):
     """
     usuario_actual = request.state.user
     
-    if not usuario_actual or not usuario_actual.get("rango", "") == "admin":
+    if not usuario_actual:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Token caducado. Debes iniciar sesión para acceder a esta página."
+        )
+    
+    if not usuario_actual.get("rango", "") == "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="No tienes permisos para acceder a esta página."
         )
     
-    if not usuario_actual or not usuario_actual.get("activo", False):
+    if not usuario_actual.get("activo", False):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Tu cuenta no está activa."
