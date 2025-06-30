@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+ <html lang="es" data-bs-theme="dark">
+ 
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Dashboard - Panel de Moderador</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+     <style>
+         body {
+             font-family: 'Nunito', sans-serif;
+             background-color: #1a202c; /* Fondo general más oscuro */
+             color: #e2e8f0; /* Texto claro */
+             min-height: 100vh;
+             display: flex; /* Usamos flexbox para el layout principal */
+             margin: 0;
+         }
+ 
+         /* Sidebar - Barra lateral */
+         #sidebar {
+             width: 260px;
+             background-color: #2d3748; /* Fondo de la barra lateral, más oscuro que el cuerpo */
+             color: #f0f4f8;
+             padding: 20px 0; /* Padding superior e inferior */
+             height: 100vh; /* Altura completa de la ventana */
+             overflow-y: auto; /* Permite desplazamiento si el contenido es largo */
+             flex-shrink: 0; /* Evita que la sidebar se encoja */
+             position: fixed; /* Mantiene la sidebar fija al scroll */
+             left: 0;
+             top: 0;
+             display: flex; /* Para organizar los elementos internos con flexbox */
+             flex-direction: column; /* Apila los elementos verticalmente */
+         }
+ 
+         #sidebar .logo-section {
+             padding: 15px 20px;
+             margin-bottom: 20px;
+             border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Separador sutil */
+         }
+ 
+         #sidebar .logo-section h3 {
+             color: #63b3ed; /* Color azul brillante para el logo */
+             margin: 0;
+             font-size: 1.5rem;
+             text-align: center;
+         }
+ 
+         #sidebar .menu-section {
+             padding: 0 20px;
+             flex-grow: 1; /* Permite que esta sección ocupe el espacio disponible, empujando el perfil hacia abajo */
+         }
+ 
+         #sidebar .menu-section .menu-title {
+             color: #a0aec0; /* Gris para títulos de sección */
+             font-size: 0.875rem;
+             margin-bottom: 10px;
+             text-transform: uppercase;
+             letter-spacing: 0.05em;
+         }
+ 
+         #sidebar .menu-section .nav-link {
+             display: flex; /* Para alinear ícono y texto */
+             align-items: center;
+             padding: 10px 15px;
+             color: #e2e8f0; /* Texto de enlace claro */
+             text-decoration: none;
+             border-radius: 0.375rem;
+             transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+             margin-bottom: 5px;
+         }
+ 
+         #sidebar .menu-section .nav-link:hover {
+             background-color: #4a5568; /* Fondo oscuro al pasar el ratón */
+             color: #fff; /* Texto blanco al pasar el ratón */
+         }
+ 
+         #sidebar .menu-section .nav-link.active {
+             background-color: #4a5568; /* Fondo para el activo */
+             color: #63b3ed; /* Color azul para el activo */
+             font-weight: 500;
+         }
+ 
+         #sidebar .nav-link i {
+             margin-right: 12px; /* Espacio entre ícono y texto */
+             font-size: 1.1rem;
+             color: #a0aec0; /* Color por defecto del ícono */
+         }
+ 
+         #sidebar .nav-link.active i {
+             color: #63b3ed; /* Color del ícono activo */
+         }
+ 
+         /* Perfil de Usuario en el Footer de la Sidebar */
+         #sidebar .user-profile {
+             padding: 20px;
+             border-top: 1px solid rgba(255, 255, 255, 0.05); /* Separador sutil */
+             display: flex;
+             align-items: center;
+             justify-content: space-between; /* Alinea elementos a los extremos */
+             margin-top: auto; /* Empuja el perfil al final de la barra lateral */
+         }
+ 
+         #sidebar .user-profile .user-info-text {
+             display: flex;
+             align-items: center;
+             flex-grow: 1; /* Permite que el texto ocupe espacio */
+         }
+ 
+         #sidebar .user-profile .user-info-text img {
+             width: 40px;
+             height: 40px;
+             border-radius: 50%;
+             margin-right: 15px;
+             border: 2px solid #63b3ed; /* Borde alrededor de la imagen */
+             object-fit: cover;
+         }
+ 
+         #sidebar .user-profile .user-details {
+             display: flex;
+             flex-direction: column;
+         }
+ 
+         #sidebar .user-profile .user-name {
+             color: #e2e8f0;
+             margin: 0;
+             font-size: 1rem;
+             font-weight: 600;
+             cursor: pointer;
+             white-space: nowrap; /* Evita que el nombre se rompa en varias líneas */
+             overflow: hidden; /* Oculta el desbordamiento si es muy largo */
+             text-overflow: ellipsis; /* Añade puntos suspensivos si se corta */
+         }
+ 
+         #sidebar .user-profile .user-role {
+             color: #a0aec0;
+             font-size: 0.8rem;
+             margin: 0;
+         }
+ 
+         #sidebar .user-profile .logout-button {
+             background-color: #4a5568; /* Fondo del botón de logout */
+             color: #e2e8f0;
+             border: none;
+             border-radius: 0.375rem;
+             width: 38px; /* Tamaño del botón */
+             height: 38px;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             font-size: 1rem;
+             cursor: pointer;
+             transition: background-color 0.15s ease-in-out;
+             margin-left: 15px;
+         }
+ 
+         #sidebar .user-profile .logout-button:hover {
+             background-color: #63b3ed; /* Cambio de color al pasar el ratón */
+             color: #fff;
+         }
+ 
+         /* Contenido Principal */
+         #content-wrapper {
+             margin-left: 260px; /* Offset para dejar espacio a la sidebar fija */
+             flex-grow: 1;
+             padding: 20px;
+             display: flex;
+             flex-direction: column;
+         }
+ 
+         #header {
+             display: flex;
+             justify-content: center;
+             align-items: center;
+             padding: 15px; /* Ajustado para que el input no se pegue a los bordes */
+             margin-bottom: 20px;
+             background-color: #2d3748; /* Fondo de la barra superior */
+             border-radius: 0.375rem;
+             box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+         }
+ 
+         #header .search-bar {
+             width: 100%; /* Ocupa todo el ancho disponible */
+             max-width: 600px; /* Pero con un máximo para no ser demasiado grande */
+         }
+ 
+         #header .form-control {
+             background-color: #4a5568; /* Fondo del input de búsqueda */
+             border: 1px solid #4a5568;
+             color: #e2e8f0;
+             padding: 0.75rem 1rem;
+         }
+ 
+         #header .form-control::placeholder {
+             color: #a0aec0;
+         }
+ 
+         #header .btn-primary {
+             background-color: #63b3ed; /* Color del botón de búsqueda */
+             border-color: #63b3ed;
+         }
+ 
+         #header .btn-primary:hover {
+             background-color: #4299e1;
+             border-color: #4299e1;
+         }
+ 
+         #main-content {
+             flex-grow: 1;
+             background-color: #2d3748; /* Fondo del área de la tabla */
+             padding: 25px;
+             border-radius: 0.375rem;
+             box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+             overflow: hidden; /* Oculta desbordamiento para el contenido de la tabla */
+         }
+ 
+         #tituloTabla {
+             color: #e2e8f0; /* Color del título de la tabla */
+             margin-bottom: 25px;
+             font-size: 1.8rem;
+         }
+ 
+         /* Tabla */
+         .table-container {
+             overflow-x: auto; /* Permite scroll horizontal en tablas */
+         }
+ 
+         table.table {
+             color: #cbd5e1; /* Color de texto de la tabla */
+             width: 100%;
+             min-width: 600px; /* Ancho mínimo para evitar que se comprima demasiado, permite scroll */
+             border-collapse: separate; /* Para border-radius en celdas */
+             border-spacing: 0;
+         }
+ 
+         table.table th,
+         table.table td {
+             padding: 12px 15px;
+             vertical-align: middle;
+             /* Removed white-space: nowrap; to allow text wrapping */
+         }
+ 
+         table.table thead th {
+             background-color: #4a5568; /* Fondo del encabezado de la tabla */
+             border-bottom: none;
+             color: #fff;
+             font-weight: 600;
+             text-transform: uppercase;
+             font-size: 0.85rem;
+         }
+ 
+         table.table tbody tr {
+             background-color: #2d3748; /* Fondo de las filas */
+         }
+ 
+         table.table tbody tr:hover {
+             background-color: #4a5568; /* Fondo al pasar el ratón */
+         }
+ 
+         table.table tbody td {
+             border-top: 1px solid #4a5568; /* Borde entre filas */
+         }
+ 
+         /* Border radius para la tabla */
+         table.table thead tr:first-child th:first-child {
+             border-top-left-radius: 0.375rem;
+         }
+ 
+         table.table thead tr:first-child th:last-child {
+             border-top-right-radius: 0.375rem;
+         }
+ 
+         table.table tbody tr:last-child td:first-child {
+             border-bottom-left-radius: 0.375rem;
+         }
+ 
+         table.table tbody tr:last-child td:last-child {
+             border-bottom-right-radius: 0.375rem;
+         }
+ 
+         a.text-primary.text-decoration-none {
+             color: #63b3ed !important; /* Enlaces en tablas */
+         }
+ 
+         a.text-primary.text-decoration-none:hover {
+             color: #4299e1 !important;
+         }
+ 
+         /* Modal de Información del Usuario */
+         .modal-content {
+             background-color: #2d3748; /* Fondo del modal oscuro */
+             color: #e2e8f0; /* Texto claro */
+             border: 1px solid #4a5568; /* Borde del modal */
+             border-radius: 0.5rem;
+             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+         }
+ 
+         .modal-header {
+             border-bottom: 1px solid #4a5568;
+             padding: 1rem 1.5rem;
+         }
+ 
+         .modal-title {
+             color: #e2e8f0;
+         }
+ 
+         .modal-body {
+             padding: 1.5rem;
+         }
+ 
+         .modal-body p {
+             margin-bottom: 0.5rem;
+             font-size: 1rem;
+         }
+ 
+         .modal-body strong {
+             color: #a0aec0; /* Color para las etiquetas */
+         }
+ 
+         .btn-close {
+             filter: invert(1); /* Invierte el color del ícono de cerrar para que se vea en fondo oscuro */
+         }
+ 
+         .alert-danger {
+             background-color: #c53030; /* Rojo más oscuro */
+             color: #fff;
+             border-color: #c53030;
+         }
+ 
+         .alert-warning {
+             background-color: #dd6b20; /* Naranja más oscuro */
+             color: #fff;
+             border-color: #dd6b20;
+         }
+ 
+         .text-white {
+             color: #e2e8f0 !important; /* Asegurar texto blanco */
+         }
+ 
+         .highlight-user {
+             background-color: rgba(99, 179, 237, 0.2) !important; /* Resalte de usuario con un tono azulado claro */
+             font-weight: bold;
+         }
+ 
+         /* Media Queries para responsividad */
+         @media (max-width: 768px) {
+             #sidebar {
+                 width: 80px; /* Sidebar más estrecha en móviles */
+                 /* Se podría ocultar completamente y tener un botón de toggle */
+             }
+ 
+             #sidebar .logo-section h3 {
+                 font-size: 1.2rem; /* Tamaño de fuente más pequeño para el logo */
+             }
+ 
+             #sidebar .menu-section .nav-link {
+                 justify-content: center; /* Centrar íconos */
+                 padding: 10px 5px;
+             }
+ 
+             #sidebar .nav-link i {
+                 margin-right: 0;
+             }
+ 
+             #sidebar .menu-section .nav-link span { /* Ocultar texto del menú para ahorrar espacio */
+                 display: none;
+             }
+ 
+             #sidebar .menu-section .menu-title {
+                 display: none; /* Ocultar títulos de sección */
+             }
+ 
+             #sidebar .user-profile .user-details {
+                 display: none; /* Ocultar nombre/rol en perfil para ahorrar espacio */
+             }
+ 
+             #sidebar .user-profile .logout-button {
+                 margin: auto; /* Centrar botón de logout */
+             }
+ 
+             #sidebar .user-profile .user-info-text img {
+                 margin-right: 0;
+             }
+ 
+             #content-wrapper {
+                 margin-left: 80px; /* Ajustar offset del contenido principal */
+                 padding: 15px;
+             }
+ 
+             #header .search-bar {
+                 max-width: 90%; /* Ocupa más ancho en pantallas pequeñas */
+             }
+ 
+             table.table th,
+             table.table td {
+                 padding: 8px 10px; /* Reducir padding en celdas */
+                 font-size: 0.9rem;
+             }
+ 
+             /* Ajustes para el modal en pantallas pequeñas */
+             .modal-dialog {
+                 margin: 1rem;
+             }
+         }
+     </style>
+ </head>
+ 
+ <body>
+ 
+     <div id="sidebar">
+         <div class="logo-section">
+             <h3>Hardware Solutions</h3>
+         </div>
+         <div class="menu-section">
+             <h6 class="menu-title">Moderador</h6>
+             <div>
+                 <a href="#" class="nav-link" onclick="cargarArticulos()">
+                     <i class="fas fa-box"></i> <span>Artículos</span>
+                 </a>
+                 <a href="#" class="nav-link" onclick="cargarEmpleados()">
+                     <i class="fas fa-users"></i> <span>Empleados</span>
+                 </a>
+             </div>
+         </div>
+         <div class="user-profile">
+             <div class="user-info-text">
+                 <img class="img-profile rounded-circle" src="/static/images/users/{{ user.imagen }}" alt="User Image">
+                 <div class="user-details" onclick="mostrarModalUsuario()">
+                     <h6 class="user-name">{{ user.nombre }} {{ user.apellido }}</h6>
+                     <p class="user-role">{{ user.rango }}</p>
+                 </div>
+             </div>
+             <button class="logout-button" onclick="cerrarSesion()">
+                 <i class="fas fa-sign-out-alt"></i>
+             </button>
+         </div>
+     </div>
+ 
+     <div id="content-wrapper">
+         <div id="header">
+             <div class="input-group search-bar">
+                 <input type="text" class="form-control" id="searchInput"
+                     placeholder="Buscar por ID, Nombre o Categoria..." aria-label="Search"
+                     aria-describedby="basic-addon2">
+                 <div class="input-group-append">
+                     <button class="btn btn-primary" type="button" onclick="filtrarTabla()">
+                         <i class="fas fa-search"></i>
+                     </button>
+                 </div>
+             </div>
+         </div>
+         <div id="main-content">
+             <h1 class="mt-4 mb-4 text-white" id="tituloTabla"></h1>
+             <div id="tablaContainer" class="table-responsive table-container">
+                 </div>
+         </div>
+     </div>
+ 
+     <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+         <div class="modal-dialog modal-dialog-centered">
+             <div class="modal-content">
+                 <div class="modal-header">
+                     <h5 class="modal-title" id="userModalLabel">Información del Usuario</h5>
+                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                 </div>
+                 <div class="modal-body">
+                     <p><strong>ID de usuario:</strong> {{ user.id }}</p>
+                     <p><strong>Correo de usuario:</strong> {{ user.correo }}</p>
+                     <p><strong>Rango de usuario:</strong> {{ user.rango }}</p>
+                     <p><strong>Estatus del usuario:</strong> {{ 'Activo' if user.activo else 'No Activo' }}</p>
+                 </div>
+             </div>
+         </div>
+     </div>
+ 
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+         crossorigin="anonymous"></script>
+     <script>
+         let datosActuales = [];
+         let vistaActual = 'articulos';
+         const currentUserEmail = "{{ user.correo }}";
+         const PRODUCT_PAGE_BASE_URL = "/producto";
+ 
+         document.addEventListener('DOMContentLoaded', async () => {
+             {% if user.rango == 'moderador' and user.activo %}
+             await cargarArticulos();
+             {% else %}
+             document.getElementById('tituloTabla').innerText = 'Acceso Restringido';
+             document.getElementById('tablaContainer').innerHTML = '<div class="alert alert-warning" role="alert">No tienes permisos para acceder a esta sección o tu cuenta no está activa.</div>';
+             {% endif %}
+         });
+ 
+         async function cargarArticulos() {
+             vistaActual = 'articulos';
+             document.getElementById('tituloTabla').innerText = 'Artículos';
+             // INICIO DE CAMBIO - LÍNEA 546
+             document.getElementById('searchInput').placeholder = 'Buscar por ID, Nombre o Categoría';
+             // FIN DE CAMBIO - LÍNEA 548
+             document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+             document.querySelector('a[onclick="cargarArticulos()"]').classList.add('active');
+ 
+             try {
+                 const response = await fetch('/articulos');
+                 if (!response.ok) {
+                     throw new Error(`HTTP error! status: ${response.status}`);
+                 }
+                 const data = await response.json();
+                 datosActuales = data;
+                 renderizarTabla();
+             } catch (error) {
+                 console.error('Error al cargar artículos:', error);
+                 document.getElementById('tablaContainer').innerHTML = `<div class="alert alert-danger" role="alert">Error al cargar los artículos: ${error.message}</div>`;
+             }
+         }
+ 
+         async function cargarEmpleados() {
+             vistaActual = 'empleados';
+             document.getElementById('tituloTabla').innerText = 'Empleados';
+             // INICIO DE CAMBIO - LÍNEA 567
+             document.getElementById('searchInput').placeholder = 'Buscar por ID, Nombre o Correo';
+             // FIN DE CAMBIO - LÍNEA 569
+             document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+             document.querySelector('a[onclick="cargarEmpleados()"]').classList.add('active');
+ 
+             try {
+                 const response = await fetch('/empleados');
+                 if (!response.ok) {
+                     throw new Error(`HTTP error! status: ${response.status}`);
+                 }
+                 const data = await response.json();
+                 datosActuales = data;
+                 renderizarTabla();
+             } catch (error) {
+                 console.error('Error al cargar empleados:', error);
+                 document.getElementById('tablaContainer').innerHTML = `<div class="alert alert-danger" role="alert">Error al cargar los empleados: ${error.message}</div>`;
+             }
+         }
+ 
+         function filtrarTabla() {
+             const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+             let datosFiltrados = datosActuales.filter(item => {
+                 if (vistaActual === 'articulos') {
+                     return (
+                         item.id.toString().includes(searchTerm) ||
+                         (item.nombre && item.nombre.toLowerCase().includes(searchTerm)) ||
+                         (item.categoria && item.categoria.toLowerCase().includes(searchTerm))
+                     );
+                 } else if (vistaActual === 'empleados') {
+                     // INICIO DE CAMBIO - LÍNEA 597
+                     return (
+                         item.id.toString().includes(searchTerm) ||
+                         (item.nombre && item.nombre.toLowerCase().includes(searchTerm)) ||
+                         (item.correo && item.correo.toLowerCase().includes(searchTerm)) // Se busca por correo en lugar de apellido
+                     );
+                     // FIN DE CAMBIO - LÍNEA 601
+                 }
+                 return false;
+             });
+             renderizarTabla(datosFiltrados);
+         }
+ 
+         function renderizarTabla(dataToRender = datosActuales) {
+             const container = document.getElementById('tablaContainer');
+             container.innerHTML = '';
+ 
+             if (dataToRender.length === 0) {
+                 container.innerHTML = '<p class="text-white">No hay datos disponibles para mostrar.</p>';
+                 return;
+             }
+ 
+             let table = document.createElement('table');
+             table.classList.add('table', 'table-dark');
+             let thead = document.createElement('thead');
+             let tbody = document.createElement('tbody');
+ 
+             if (vistaActual === 'articulos') {
+                 thead.innerHTML = `
+                     <tr>
+                         <th>ID</th>
+                         <th>Nombre</th>
+                         <th>Marca</th>
+                         <th>Precio</th>
+                         <th>Descripción</th>
+                         <th>Stock</th>
+                         <th>Categoría</th>
+                         <th>Reabasto</th>
+                     </tr>
+                 `;
+                 dataToRender.forEach(item => {
+                     let row = document.createElement('tr');
+                     row.innerHTML = `
+                         <td>${item.id}</td>
+                         <td><a href="${PRODUCT_PAGE_BASE_URL}?product_id=${item.id}" class="text-primary text-decoration-none">${item.nombre}</a></td>
+                         <td>${item.marca}</td>
+                         <td>$${item.precio.toFixed(2)}</td>
+                         <td>${item.descripcion}</td>
+                         <td>${item.stock}</td>
+                         <td>${item.categoria}</td>
+                         <td>${item.reabasto ? 'Sí' : 'No'}</td>
+                     `;
+                     tbody.appendChild(row);
+                 });
+             } else if (vistaActual === 'empleados') {
+                 thead.innerHTML = `
+                     <tr>
+                         <th>ID</th>
+                         <th>Nombre</th>
+                         <th>Apellido</th>
+                         <th>Correo</th>
+                         <th>Activo</th>
+                     </tr>
+                 `;
+                 dataToRender.forEach(item => {
+                     let row = document.createElement('tr');
+                     if (item.correo === currentUserEmail) {
+                         row.classList.add('highlight-user');
+                     }
+                     row.innerHTML = `
+                         <td>${item.id}</td>
+                         <td>${item.nombre}</td>
+                         <td>${item.apellido}</td>
+                         <td>${item.correo}</td>
+                         <td>${item.activo ? 'Sí' : 'No'}</td>
+                     `;
+                     tbody.appendChild(row);
+                 });
+             }
+ 
+             table.appendChild(thead);
+             table.appendChild(tbody);
+             container.appendChild(table);
+         }
+ 
+         // Funciones para el modal de Bootstrap
+         function mostrarModalUsuario() {
+             var userModal = new bootstrap.Modal(document.getElementById('userModal'));
+             userModal.show();
+         }
+ 
+         function cerrarModalUsuario() {
+             var userModal = bootstrap.Modal.getInstance(document.getElementById('userModal'));
+             if (userModal) {
+                 userModal.hide();
+             }
+         }
+ 
+         async function cerrarSesion() {
+             await fetch(`/logout`);
+             window.location.href = '/login';
+         }
+     </script>
+ 
+ </body>
+ 
+ </html>
