@@ -1,14 +1,15 @@
 # Importaciones
 from fastapi import APIRouter, HTTPException, status
+from fastapi.responses import JSONResponse
 from schemas.productos import Producto
-from schemas.empleados import Usuario
+from schemas.empleados import UsuariosDB
 from data.database import lista_articulos, lista_empleados
 
 # Instancia del router
 create = APIRouter()
 
 # Añadir Producto
-@create.post("/productos", tags=["Agregar Producto"])
+@create.post("/productos/", tags=["Agregar Producto"])
 async def post_new_producto(producto: Producto):
     found = lista_articulos.find_one({"id": producto.id})
     
@@ -19,14 +20,14 @@ async def post_new_producto(producto: Producto):
         )
     else:
         lista_articulos.insert_one(producto.dict())
-        raise HTTPException(
+        return JSONResponse(
             status_code=status.HTTP_201_CREATED,
-            detail={"message": f"Producto {producto.nombre} con id {producto.id} añadido exitosamente."}
+            content={"message": f"Producto {producto.nombre} con id {producto.id} añadido exitosamente."}
         )
 
 # Añadir Usuario
-@create.post("/usuarios", tags=["Agregar Usuario"])
-async def post_new_usuario(usuario: Usuario):
+@create.post("/usuarios/", tags=["Agregar Usuario"])
+async def post_new_usuario(usuario: UsuariosDB):
     found = lista_empleados.find_one({"id": usuario.id})
     
     if found:
@@ -36,7 +37,7 @@ async def post_new_usuario(usuario: Usuario):
         )
     else:
         lista_empleados.insert_one(usuario.dict())
-        raise HTTPException(
+        return JSONResponse(
             status_code=status.HTTP_201_CREATED,
-            detail={"message": f"Empleado {usuario.nombre} con id {usuario.id} añadido exitosamente."}
+            content={"message": f"Empleado {usuario.nombre} con id {usuario.id} añadido exitosamente."}
         )

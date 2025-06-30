@@ -54,3 +54,25 @@ async def get_update_product_page(request: Request, empleado_id: int):
 
     
     return templates.TemplateResponse("modificar_empleados.html", {"request": request, "user": usuario_actual, "empleado_id": empleado_id})
+
+# Ruta para crear un empleado en visual.
+@empleados_page.get("/empleado/agregar", response_class=HTMLResponse, tags=["Página de creación de empleado"])
+async def get_create_product_page(request: Request):
+    """
+    Renderiza la página para crear un nuevo empleado.
+    """
+    usuario_actual = request.state.user
+    
+    if not usuario_actual:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Token caducado. Debes iniciar sesión para acceder a esta página."
+        )
+    
+    if not usuario_actual.get("activo", False):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Tu cuenta no está activa."
+        )
+
+    return templates.TemplateResponse("modificar_empleados.html", {"request": request, "user": usuario_actual, "empleado_id": 0})

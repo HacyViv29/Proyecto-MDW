@@ -333,6 +333,8 @@
                          <h6 class="m-0 font-weight-bold text-primary" id="cardTituloTabla">Artículos</h6>
                      </div>
                      <div class="card-body">
+                         <div id="actionButtons" class="mb-3" style="display: none;">
+                             </div>
                          <div id="tablaContainer" class="table-responsive">
                          </div>
                      </div>
@@ -356,9 +358,12 @@
  
          // CORREGIDO: Base URL for employee profile as per user's last instruction
          const EMPLOYEE_PROFILE_BASE_URL = '/empleado';
+         const PRODUCT_PROFILE_BASE_URL = '/producto'; // New: Base URL for product profile
  
          // Obtener el correo del usuario actual (asumiendo que está disponible en la plantilla Jinja2/Flask)
          const currentUserEmail = "{{ user.correo }}"; // Esto lo obtiene de la plantilla
+         let currentUserRank = "{{ user.rango }}"; // Get user rank from Jinja2
+         let currentUserActive = "{{ user.activo }}" === "True"; // Get user active status
  
          document.addEventListener('DOMContentLoaded', async () => {
              await cargarDashboard();
@@ -394,9 +399,8 @@
                  displayTable(PRODUCTOS, 'Productos'); // El tipo sigue siendo 'Productos' para la lógica de la tabla
                  document.getElementById('tituloTabla').innerText = 'Artículos';
                  document.getElementById('cardTituloTabla').innerText = 'Lista de Artículos';
-                 // INICIO DE CAMBIO - LÍNEA 263
                  document.getElementById('searchInput').placeholder = 'Buscar por ID, Nombre o Categoría';
-                 // FIN DE CAMBIO - LÍNEA 265
+                 renderActionButtons('Productos'); // Render buttons for Products section
              } catch (error) {
                  console.error('Error al cargar artículos:', error);
                  const container = document.getElementById('tablaContainer');
@@ -413,13 +417,36 @@
                  displayTable(EMPLEADOS, 'Empleados');
                  document.getElementById('tituloTabla').innerText = 'Empleados';
                  document.getElementById('cardTituloTabla').innerText = 'Lista de Empleados';
-                 // INICIO DE CAMBIO - LÍNEA 284
                  document.getElementById('searchInput').placeholder = 'Buscar por ID, Nombre o Correo';
-                 // FIN DE CAMBIO - LÍNEA 286
+                 renderActionButtons('Empleados'); // Render buttons for Employees section
              } catch (error) {
                  console.error('Error al cargar empleados:', error);
                  const container = document.getElementById('tablaContainer');
                  container.innerHTML = '<div class="alert alert-danger" role="alert">Error al cargar los empleados. Por favor, asegúrate de que el servidor backend esté funcionando y la ruta `/empleados` sea accesible.</div>';
+             }
+         }
+ 
+         function renderActionButtons(type) {
+             const actionButtonsDiv = document.getElementById('actionButtons');
+             actionButtonsDiv.innerHTML = ''; // Clear previous buttons
+             actionButtonsDiv.style.display = 'block';
+ 
+             if (type === 'Productos') {
+                 if (currentUserRank === 'admin' || currentUserRank === 'moderador') {
+                     const addProductButton = document.createElement('a');
+                     addProductButton.href = '/producto/agregar';
+                     addProductButton.classList.add('btn', 'btn-success', 'me-2');
+                     addProductButton.innerHTML = '<i class="fas fa-plus me-2"></i>Agregar Producto';
+                     actionButtonsDiv.appendChild(addProductButton);
+                 }
+             } else if (type === 'Empleados') {
+                 if (currentUserRank === 'admin') {
+                     const addEmployeeButton = document.createElement('a');
+                     addEmployeeButton.href = '/empleado/agregar';
+                     addEmployeeButton.classList.add('btn', 'btn-success', 'me-2');
+                     addEmployeeButton.innerHTML = '<i class="fas fa-user-plus me-2"></i>Agregar Empleado';
+                     actionButtonsDiv.appendChild(addEmployeeButton);
+                 }
              }
          }
  
