@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from routers import create, read, update, delete, login_auth, login_page, admin_page, productos_page, empleados_page
+from routers import create, read, update, delete, login_auth, login_page, admin_page, productos_page, empleados_page, moderador_page, ventas_page
 from fastapi.staticfiles import StaticFiles
 from middleware.token_refresh import TokenRefreshMiddleware
 
@@ -23,6 +23,8 @@ app.include_router(login_page.login_page)
 app.include_router(admin_page.admin_page)
 app.include_router(productos_page.productos_page)
 app.include_router(empleados_page.empleados_page)
+app.include_router(moderador_page.moderador_page)
+app.include_router(ventas_page.ventas_page)
 
 # Configuración de archivos estáticos
 app.mount("/static", StaticFiles(directory="static"), name="static")

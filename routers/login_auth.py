@@ -104,9 +104,6 @@ async def login_user(response: Response, form: OAuth2PasswordRequestForm = Depen
 @login_auth.get("/me", response_model=Usuario, tags=["Auntenticación del Login"])
 async def get_usuario_actual(request: Request, token_cookie: str | None = Cookie(None)):
     auth_header = request.headers.get("Authorization")
-    print("Authorization header:", auth_header)
-    print("Token cookie:", token_cookie)
-
     token = None
     
     # Verificar si el token está en la cabecera o en la cookie
@@ -135,7 +132,7 @@ async def get_usuario_actual(request: Request, token_cookie: str | None = Cookie
             detail={"message": "Token inválido"},
         )
     
-    usuarios = lista_empleados.find({}, {"_id": 0, "password": 0})
+    usuarios = list(lista_empleados.find({}, {"_id": 0, "password": 0}))
     usuario = [u for u in usuarios if limpiar_texto(u.get("correo", "")) == limpiar_texto(correo)]
     
     if not usuario:
