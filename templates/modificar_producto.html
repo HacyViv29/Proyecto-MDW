@@ -243,9 +243,16 @@
                         throw new Error(result.detail?.message || 'Error desconocido al actualizar el producto.');
                     }
 
+                    const succesMessage = result.detail?.message || 'Producto actualizado exitosamente.';
+
                     statusMessageDiv.textContent = result.detail.message;
                     statusMessageDiv.classList.add('alert-success');
                     statusMessageDiv.style.display = 'block';
+
+                    setTimeout(() => {
+                        // Redirigir a la vista del producto modificado
+                        window.location.href = `/producto?product_id=${productData.id}`;
+                    }, 900); // Esperar 0.9 segundos antes de redirigir
 
                 } catch (error) {
                     console.error("Error al actualizar el producto:", error);
