@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modificar Empleado</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a1a2e; /* Fondo oscuro para ambiente tech */
+            color: #e0e0e0; /* Texto claro */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .employee-form-card {
+            background: linear-gradient(135deg, #2a2a4a, #1a1a2e); /* Degradado sutil */
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Sombra más pronunciada */
+            padding: 40px;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1; /* Asegurar que esté sobre las decoraciones de fondo */
+        }
+        /* Decoraciones abstractas de fondo (igual que empleados.html) */
+        .employee-form-card::before,
+        .employee-form-card::after {
+            content: '';
+            position: absolute;
+            background: rgba(0, 255, 255, 0.1); /* Cian transparente */
+            border-radius: 50%;
+            filter: blur(80px); /* Desenfoque */
+            z-index: 0;
+        }
+        .employee-form-card::before {
+            width: 200px;
+            height: 200px;
+            top: -50px;
+            left: -50px;
+        }
+        .employee-form-card::after {
+            width: 150px;
+            height: 150px;
+            bottom: -30px;
+            right: -30px;
+            background: rgba(255, 0, 255, 0.1); /* Magenta transparente */
+        }
+
+        .back-button {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            z-index: 10;
+            background-color: rgba(0, 123, 255, 0.7);
+            border-color: rgba(0, 123, 255, 0.7);
+            color: white;
+        }
+        .back-button:hover {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .form-label {
+            color: #90ee90; /* Verde claro para etiquetas */
+            font-weight: 600;
+        }
+        .form-control, .form-select {
+            background-color: #2a2a4a; /* Fondo de campo oscuro */
+            border: 1px solid #00c9ff; /* Borde cian */
+            color: #e0e0e0; /* Texto de campo claro */
+            padding: 0.75rem 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: #3a3a5a;
+            border-color: #00e0ff; /* Cian más brillante al enfocar */
+            box-shadow: 0 0 0 0.25rem rgba(0, 201, 255, 0.25); /* Sombra de enfoque cian */
+            color: #fff;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+            box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+        }
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+        .loading-spinner, .permissions-message {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            color: #00c9ff;
+        }
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+        .alert {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+        /* Para checkboxes */
+        .form-check-input {
+            background-color: #2a2a4a;
+            border: 1px solid #00c9ff;
+        }
+        .form-check-input:checked {
+            background-color: #00c9ff;
+            border-color: #00c9ff;
+        }
+        .form-check-label {
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-md-11">
+                <div class="employee-form-card" id="employee-form-container">
+                    {# Botón de Regresar #}
+                    <a href="#" id="backButton" class="btn btn-primary back-button">
+                        <i class="fas fa-arrow-left me-2"></i> Regresar
+                    </a>
+
+                    <h2 class="text-center mb-5 text-light" style="position: relative; z-index: 1;">Modificar Datos del Empleado</h2>
+
+                    <div class="loading-spinner" id="loading-spinner">
+                        <div class="spinner-border text-info" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                    </div>
+
+                    <div id="permissions-message" class="permissions-message" style="display: none;">
+                        <p class="text-warning"><i class="fas fa-exclamation-triangle me-2"></i> No tienes permisos para modificar este empleado.</p>
+                    </div>
+
+                    <form id="employeeForm" style="display: none; position: relative; z-index: 1;">
+                        <div class="mb-3">
+                            <label for="id" class="form-label">ID del Empleado</label>
+                            <input type="text" class="form-control" id="id" name="id" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="apellido" class="form-label">Apellido</label>
+                            <input type="text" class="form-control" id="apellido" name="apellido" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="correo" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="correo" name="correo" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="telefono" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="telefono" name="telefono">
+                        </div>
+                        <div class="mb-3">
+                            <label for="direccion" class="form-label">Dirección</label>
+                            <input type="text" class="form-control" id="direccion" name="direccion">
+                        </div>
+                        <div class="mb-3">
+                            <label for="rango" class="form-label">Rango</label>
+                            <select class="form-select" id="rango" name="rango" required>
+                                <option value="admin">Administrador</option>
+                                <option value="moderador">Moderador</option>
+                                <option value="empleado">Empleado</option>
+                            </select>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="activo" name="activo">
+                            <label class="form-check-label" for="activo">Activo</label>
+                        </div>
+                        <div class="mb-3">
+                            <label for="imagen" class="form-label">URL de Imagen de Perfil</label>
+                            <input type="text" class="form-control" id="imagen" name="imagen" placeholder="Ej: /static/images/users/empleado_123.jpg">
+                            <small class="form-text text-muted">Deja vacío para usar la imagen por defecto.</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 btn-lg mt-4">Guardar Cambios</button>
+                    </form>
+
+                    <div id="response-message" class="alert mt-3" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        const API_BASE_URL = "http://127.0.0.1:8000"; 
+
+        // These variables are injected by Jinja2 from your FastAPI endpoint
+        // Using 'empleado_id' as per your FastAPI endpoint definition for now
+        const employeeIdFromJinja = {{ empleado_id | tojson }}; 
+        const currentUser = {{ user | tojson }};
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const loadingSpinner = document.getElementById('loading-spinner');
+            const employeeForm = document.getElementById('employeeForm');
+            const responseMessageDiv = document.getElementById('response-message');
+            const permissionsMessageDiv = document.getElementById('permissions-message');
+            const pageTitle = document.querySelector('title');
+            const backButton = document.getElementById('backButton');
+
+            // Set the back button href
+            let redirectTo = '/dashboard'; 
+            if (currentUser && currentUser.rango) {
+                redirectTo = `/${currentUser.rango}`; 
+            }
+            backButton.href = redirectTo;
+
+            // Check user permissions
+            if (currentUser && (currentUser.rango === "admin" || currentUser.rango === "moderador")) {
+                // User has permission, proceed to load data
+                if (!employeeIdFromJinja) {
+                    loadingSpinner.style.display = 'none';
+                    showResponseMessage('Error: ID de empleado no especificado en la URL.', 'danger');
+                    pageTitle.textContent = 'Error - Modificar Empleado';
+                    return;
+                }
+
+                try {
+                    // Fetch employee data to populate the form
+                    // Assuming you have an endpoint like /empleados/id?id={employee_id} to get a single employee
+                    const response = await fetch(`${API_BASE_URL}/empleados/id?id=${employeeIdFromJinja}`);
+                    
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.detail?.message || `Error al cargar datos del empleado: ${response.status}`);
+                    }
+
+                    const employee = await response.json();
+
+                    // Populate the form fields
+                    document.getElementById('id').value = employee.id;
+                    document.getElementById('nombre').value = employee.nombre;
+                    document.getElementById('apellido').value = employee.apellido;
+                    document.getElementById('correo').value = employee.correo;
+                    document.getElementById('telefono').value = employee.telefono;
+                    document.getElementById('direccion').value = employee.direccion;
+                    document.getElementById('rango').value = employee.rango;
+                    document.getElementById('activo').checked = employee.activo;
+                    document.getElementById('imagen').value = employee.imagen || ''; // Handle potential null/undefined image
+
+                    // Update page title
+                    pageTitle.textContent = `Modificar - ${employee.nombre} ${employee.apellido}`;
+
+                    loadingSpinner.style.display = 'none';
+                    employeeForm.style.display = 'block';
+
+                } catch (error) {
+                    console.error("Error al cargar el empleado para modificar:", error);
+                    loadingSpinner.style.display = 'none';
+                    showResponseMessage(`No se pudo cargar el empleado: ${error.message}`, 'danger');
+                    pageTitle.textContent = 'Error - Modificar Empleado';
+                }
+            } else {
+                // User does not have permission
+                loadingSpinner.style.display = 'none';
+                permissionsMessageDiv.style.display = 'block';
+                pageTitle.textContent = 'Acceso Denegado';
+            }
+
+            // --- Handle form submission (UPDATED LOGIC) ---
+            employeeForm.addEventListener('submit', async (event) => {
+                event.preventDefault(); // Prevent default form submission
+
+                const formData = new FormData(employeeForm);
+                const employeeData = Object.fromEntries(formData.entries());
+
+                // Convert checkbox value to boolean
+                employeeData.activo = employeeForm.elements['activo'].checked;
+                
+                // Ensure ID is a number, as your Usuario Pydantic model likely expects an int for 'id'
+                employeeData.id = parseInt(employeeData.id);
+
+                // For fields that might be empty strings from the form but should be null in your DB (if applicable)
+                // Adjust based on your Usuario Pydantic model's optional fields
+                if (employeeData.telefono === "") employeeData.telefono = null;
+                if (employeeData.direccion === "") employeeData.direccion = null;
+                if (employeeData.imagen === "") employeeData.imagen = null;
+
+                try {
+                    // Send the entire employeeData object as the body to the /usuarios/ endpoint
+                    const response = await fetch(`${API_BASE_URL}/usuarios/`, { // Endpoint is /usuarios/
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(employeeData) // Send the full Usuario object
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        // If the server returns a non-200 status, it's an error
+                        throw new Error(result.detail?.message || `Error al actualizar: ${response.status}`);
+                    }
+
+                    // Success response is usually HTTP 200 OK
+                    showResponseMessage(result.detail?.message || 'Empleado actualizado exitosamente.', 'success');
+                    // Optionally, redirect after a short delay
+                    setTimeout(() => window.location.href = `/empleado?empleado_id=${employeeData.id}`, 900); 
+
+                } catch (error) {
+                    console.error("Error al actualizar el empleado:", error);
+                    showResponseMessage(`Error al guardar cambios: ${error.message}`, 'danger');
+                }
+            });
+
+            function showResponseMessage(message, type) {
+                responseMessageDiv.textContent = message;
+                responseMessageDiv.className = `alert mt-3 alert-${type}`;
+                responseMessageDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

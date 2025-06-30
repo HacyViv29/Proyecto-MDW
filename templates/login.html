@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio de Sesión</title>
+
+    <!-- ✅ Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: url('/static/images/backgrounds/fondo_login.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.1);
+            z-index: -1;
+        }
+
+        .wrapper {
+            max-width: 350px;
+            margin: 80px auto;
+            padding: 40px 30px;
+            background-color: #ecf0f3;
+            border-radius: 15px;
+            box-shadow: 13px 13px 20px #cbced1, -13px -13px 20px #fff;
+        }
+
+        .logo {
+            width: 80px;
+            margin: auto;
+        }
+
+        .logo i {
+            font-size: 80px;
+        }
+
+        .name {
+            font-weight: 600;
+            font-size: 1.4rem;
+            letter-spacing: 1.3px;
+            padding-left: 10px;
+            color: #555;
+        }
+
+        .form-field input {
+            width: 100%;
+            border: none;
+            background: none;
+            font-size: 1.2rem;
+            color: #666;
+            padding: 10px;
+        }
+
+        .form-field {
+            padding-left: 10px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            box-shadow: inset 8px 8px 8px #cbced1, inset -8px -8px 8px #fff;
+        }
+
+        .form-field .fas,
+        .form-field .far {
+            color: #555;
+            margin-right: 10px;
+        }
+
+        .btn-login {
+            width: 100%;
+            height: 40px;
+            background-color: #03A9F4;
+            color: #fff;
+            border-radius: 25px;
+            border: none;
+            letter-spacing: 1.3px;
+        }
+
+        .btn-login:hover {
+            background-color: #039BE5;
+        }
+
+        @media (max-width: 380px) {
+            .wrapper {
+                margin: 30px 20px;
+                padding: 40px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="logo text-center mb-3">
+        <i class="fas fa-microchip text-primary"></i>
+    </div>
+    <div class="text-center mt-2 mb-4 name">
+        Bienvenido a Hardware Solutions
+    </div>
+
+    <form id="login-form">
+        <div class="form-field d-flex align-items-center">
+            <i class="far fa-user"></i>
+            <input type="text" id="username" placeholder="Correo" required>
+        </div>
+        <div class="form-field d-flex align-items-center">
+            <i class="fas fa-key"></i>
+            <input type="password" id="pwd" placeholder="Contraseña" required>
+        </div>
+        <button type="submit" class="btn btn-login mt-3">Iniciar Sesión</button>
+    </form>
+</div>
+
+<!-- ✅ JS con Fetch corregido -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('login-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('pwd').value;
+
+        try {
+            const resLogin = await fetch("/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    username,
+                    password
+                }),
+                credentials: 'include'
+            });
+
+            if (!resLogin.ok) {
+                alert("Error al iniciar sesión. Verifica correo o contraseña.");
+                return;
+            }
+
+            const resUser = await fetch("/me", {
+                method: "GET",
+                credentials: 'include'
+            });
+
+            if (!resUser.ok) {
+                throw new Error('Error al obtener los datos del usuario');
+            }
+
+            const user = await resUser.json();
+
+            if (user.rango === "admin") {
+                window.location.href = `/admin`;
+            } else if (user.rango === "moderador") {
+                window.location.href = `/moderador`;
+            } else if (user.rango === "ventas") {
+                window.location.href = `/ventas`;
+            } else {
+                alert("No tienes permisos para acceder a esta página.");
+            }
+
+        } catch (error) {
+            console.error('Error al iniciar sesión:', error);
+            alert("Ocurrió un error al iniciar sesión. Por favor, inténtalo de nuevo.");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
+
+

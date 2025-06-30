@@ -6,8 +6,8 @@ class Usuario(BaseModel):
     id: int
     nombre: str
     apellido: str
-    email: str
-    telefono: str
+    correo: str
+    telefono: float
     direccion: str
     imagen: str
     rango: str
