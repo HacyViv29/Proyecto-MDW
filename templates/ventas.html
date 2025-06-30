@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+ <html lang="es" data-bs-theme="light">
+ 
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Dashboard - Panel de Ventas</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+     <style>
+         body {
+             font-family: 'Nunito', sans-serif;
+             background-color: #F5F7FA; /* Light background from image */
+             color: #343A40; /* Dark text for contrast */
+             min-height: 100vh;
+             display: flex;
+             flex-direction: column;
+         }
+ 
+         /* Main Content Wrapper (replaces sidebar + content-wrapper from previous designs) */
+         #main-wrapper {
+             flex-grow: 1;
+             display: flex;
+             flex-direction: column;
+             padding: 20px;
+         }
+ 
+         /* Top Navbar/Header Area */
+         #top-header {
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             padding: 15px 25px; /* Adjust padding */
+             margin-bottom: 25px; /* Space below header */
+             background-color: #FFFFFF; /* White background from image */
+             border-radius: 12px; /* More rounded corners from image */
+             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Soft shadow */
+         }
+ 
+         #welcome-message {
+             font-size: 1.5rem;
+             font-weight: 600;
+             color: #343A40;
+             margin-right: 20px; /* Space between welcome and search */
+             white-space: nowrap; /* Prevent text wrapping */
+         }
+ 
+         /* Search Bar */
+         #search-bar-container {
+             flex-grow: 1; /* Allows it to take available space */
+             max-width: 500px; /* Max width for search bar, adjust as needed */
+             margin-right: 20px; /* Space between search and store name */
+         }
+ 
+         #search-bar-container .form-control {
+             background-color: #F8F9FA; /* Lighter background for search input */
+             border: 1px solid #E0E0E0; /* Subtle border */
+             color: #343A40;
+             padding: 0.75rem 1rem;
+             border-radius: 8px; /* Rounded input field */
+         }
+ 
+         #search-bar-container .form-control::placeholder {
+             color: #A0A0A0; /* Light gray placeholder text */
+         }
+ 
+         #search-bar-container .btn-primary {
+             background-color: #3366FF; /* Primary blue from image */
+             border-color: #3366FF;
+             border-radius: 8px;
+         }
+ 
+         #search-bar-container .btn-primary:hover {
+             background-color: #2a52cc; /* Darker blue on hover */
+             border-color: #2a52cc;
+         }
+ 
+         /* Store Name */
+         #store-name {
+             font-size: 1.3rem;
+             font-weight: 700;
+             color: #343A40;
+             white-space: nowrap;
+             margin-right: 25px; /* Space before user profile */
+         }
+ 
+         /* User Profile & Logout Button */
+         #user-section {
+             display: flex;
+             align-items: center;
+         }
+ 
+         #user-section .user-info {
+             display: flex;
+             align-items: center;
+             cursor: pointer;
+             margin-right: 15px; /* Space between user info and logout button */
+         }
+ 
+         #user-section .user-avatar {
+             width: 40px;
+             height: 40px;
+             border-radius: 50%;
+             object-fit: cover;
+             margin-right: 10px;
+             border: 2px solid #3366FF; /* Blue border for avatar */
+         }
+ 
+         #user-section .user-name {
+             font-weight: 600;
+             color: #343A40;
+         }
+ 
+         #user-section .logout-button {
+             background-color: #F0F2F5; /* Light button background */
+             color: #606060;
+             border: none;
+             border-radius: 8px; /* Rounded button */
+             width: 40px;
+             height: 40px;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             font-size: 1.1rem;
+             cursor: pointer;
+             transition: background-color 0.2s ease;
+         }
+ 
+         #user-section .logout-button:hover {
+             background-color: #E0E0E0; /* Darker on hover */
+             color: #343A40;
+         }
+ 
+         /* Product Table Container */
+         #product-table-container {
+             background-color: #FFFFFF; /* White background for table area */
+             padding: 25px;
+             border-radius: 12px;
+             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+             flex-grow: 1; /* Allow table to grow and fill space */
+             overflow: hidden; /* Ensure table scrollbar is contained */
+         }
+ 
+         .table-responsive {
+             overflow-x: auto; /* Enable horizontal scrolling for wide tables */
+         }
+ 
+         table.table {
+             width: 100%;
+             min-width: 650px; /* Minimum width to prevent excessive compression */
+             border-collapse: separate;
+             border-spacing: 0;
+             color: #343A40;
+         }
+ 
+         table.table th,
+         table.table td {
+             padding: 12px 15px;
+             vertical-align: middle;
+             white-space: nowrap;
+             border: none; /* No internal borders for a cleaner look */
+         }
+ 
+         table.table thead th {
+             background-color: #F8F9FA; /* Light background for table header */
+             font-weight: 600;
+             text-transform: uppercase;
+             font-size: 0.85rem;
+             color: #606060;
+             border-bottom: 1px solid #E0E0E0; /* Subtle border below header */
+         }
+ 
+         table.table tbody tr {
+             transition: background-color 0.2s ease;
+         }
+ 
+         table.table tbody tr:hover {
+             background-color: #F0F2F5; /* Light hover effect for rows */
+         }
+ 
+         table.table tbody td {
+             border-bottom: 1px solid #E0E0E0; /* Subtle row separator */
+         }
+ 
+         /* Remove last row border */
+         table.table tbody tr:last-child td {
+             border-bottom: none;
+         }
+ 
+         a.text-primary.text-decoration-none {
+             color: #3366FF !important; /* Primary blue for links */
+         }
+ 
+         a.text-primary.text-decoration-none:hover {
+             color: #2a52cc !important;
+         }
+ 
+         /* Responsive adjustments */
+         @media (max-width: 992px) {
+             #top-header {
+                 flex-wrap: wrap; /* Allow items to wrap */
+                 padding: 10px 15px;
+             }
+ 
+             #welcome-message {
+                 width: 100%;
+                 text-align: center;
+                 margin-bottom: 10px;
+                 margin-right: 0;
+                 font-size: 1.3rem;
+             }
+ 
+             #search-bar-container {
+                 width: 100%;
+                 max-width: 100%;
+                 margin-right: 0;
+                 margin-bottom: 15px;
+             }
+ 
+             #store-name {
+                 order: 3; /* Move store name below search bar */
+                 width: 100%;
+                 text-align: center;
+                 margin-right: 0;
+                 margin-top: 10px;
+                 font-size: 1.1rem;
+             }
+ 
+             #user-section {
+                 order: 2; /* Keep user section beside search if space allows, or below */
+                 width: 100%;
+                 justify-content: center;
+             }
+         }
+ 
+         @media (max-width: 576px) {
+             #top-header {
+                 border-radius: 8px;
+             }
+ 
+             #product-table-container {
+                 border-radius: 8px;
+                 padding: 15px;
+             }
+         }
+     </style>
+ </head>
+ 
+ <body>
+ 
+     <div id="main-wrapper">
+         <div id="top-header">
+             <div id="welcome-message">
+                 Bienvenido vendedor {{ user.nombre }}
+             </div>
+ 
+             <div id="search-bar-container" class="input-group">
+                 <input type="text" class="form-control" id="searchInput"
+                     placeholder="Buscar productos por ID, Nombre o Categoría" aria-label="Search"
+                     aria-describedby="search-button">
+                 <button class="btn btn-primary" type="button" id="search-button" onclick="filtrarProductos()">
+                     <i class="fas fa-search"></i>
+                 </button>
+             </div>
+ 
+             <div id="store-name">Hardware Solutions</div>
+ 
+             <div id="user-section">
+                 <div class="user-info">
+                     <img class="user-avatar" src="/static/images/users/{{ user.imagen }}" alt="User Avatar">
+                     <span class="user-name">{{ user.nombre }} {{ user.apellido }}</span>
+                 </div>
+                 <button class="logout-button" onclick="cerrarSesion()">
+                     <i class="fas fa-sign-out-alt"></i>
+                 </button>
+             </div>
+         </div>
+ 
+         <div id="product-table-container">
+             <h2 class="mb-4">Lista de Productos</h2>
+             <div id="tablaProductos" class="table-responsive">
+                 </div>
+         </div>
+     </div>
+ 
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+         crossorigin="anonymous"></script>
+     <script>
+         let productData = [];
+         const PRODUCT_PAGE_BASE_URL = "/producto"; // Assuming a product detail page
+ 
+         document.addEventListener('DOMContentLoaded', async () => {
+             // Check if user has 'ventas' role and is active
+             {% if user.rango == 'ventas' and user.activo %}
+                 await loadProducts();
+             {% else %}
+                 document.getElementById('product-table-container').innerHTML = `
+                     <div class="alert alert-warning" role="alert">
+                         No tienes permisos para acceder a esta sección o tu cuenta no está activa.
+                     </div>
+                 `;
+             {% endif %}
+         });
+ 
+         async function loadProducts() {
+             try {
+                 const response = await fetch('/articulos'); // Using '/articulos' endpoint
+                 if (!response.ok) {
+                     throw new Error(`HTTP error! status: ${response.status}`);
+                 }
+                 const data = await response.json();
+                 productData = data;
+                 renderProductTable(productData);
+             } catch (error) {
+                 console.error('Error loading products:', error);
+                 document.getElementById('tablaProductos').innerHTML = `
+                     <div class="alert alert-danger" role="alert">
+                         Error al cargar los productos: ${error.message}. Asegúrate de que el servidor esté funcionando.
+                     </div>
+                 `;
+             }
+         }
+ 
+         function filtrarProductos() {
+             const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+             const filteredProducts = productData.filter(product => {
+                 return (
+                     product.id.toString().includes(searchTerm) ||
+                     (product.nombre && product.nombre.toLowerCase().includes(searchTerm)) ||
+                     (product.categoria && product.categoria.toLowerCase().includes(searchTerm))
+                 );
+             });
+             renderProductTable(filteredProducts);
+         }
+ 
+         function renderProductTable(dataToRender) {
+             const container = document.getElementById('tablaProductos');
+             container.innerHTML = ''; // Clear previous content
+ 
+             if (dataToRender.length === 0) {
+                 container.innerHTML = '<p class="text-muted text-center">No se encontraron productos.</p>';
+                 return;
+             }
+ 
+             let table = document.createElement('table');
+             table.classList.add('table'); // Using default table styles, custom CSS applies colors
+ 
+             let thead = document.createElement('thead');
+             thead.innerHTML = `
+                 <tr>
+                     <th>ID</th>
+                     <th>Nombre</th>
+                     <th>Descripción</th>
+                     <th>Precio</th>
+                     <th>Stock</th>
+                     <th>Categoría</th>
+                 </tr>
+             `;
+ 
+             let tbody = document.createElement('tbody');
+             dataToRender.forEach(product => {
+                 let row = document.createElement('tr');
+                 row.innerHTML = `
+                     <td>${product.id}</td>
+                     <td><a href="${PRODUCT_PAGE_BASE_URL}?product_id=${product.id}" class="text-primary text-decoration-none">${product.nombre}</a></td>
+                     <td>${product.descripcion}</td>
+                     <td>$${product.precio.toFixed(2)}</td>
+                     <td>${product.stock}</td>
+                     <td>${product.categoria}</td>
+                 `;
+                 tbody.appendChild(row);
+             });
+ 
+             table.appendChild(thead);
+             table.appendChild(tbody);
+             container.appendChild(table);
+         }
+ 
+         async function cerrarSesion() {
+             await fetch(`/logout`);
+             window.location.href = '/login';
+         }
+     </script>
+ 
+ </body>
+ 
+ </html>
