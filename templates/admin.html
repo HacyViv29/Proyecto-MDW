@@ -17,8 +17,6 @@
         #wrapper {
             display: flex;
             width: 100%;
-            /* min-height: 100vh; */
-            /* Removed as body/html 100% height covers this */
         }
 
         /* Sidebar: Fija, 100vh, con transiciones */
@@ -73,7 +71,6 @@
         #wrapper.toggled #sidebar-wrapper {
             margin-left: 0;
             /* Muestra la sidebar */
-            /* transform: translateX(0); Redundant with margin-left: 0 */
         }
 
         /* Page Content cuando sidebar está toggled (oculta) */
@@ -207,7 +204,6 @@
             #sidebar-wrapper {
                 margin-left: 0;
                 /* Sidebar visible por defecto en desktop */
-                /* transform: translateX(0); Redundant with margin-left: 0 */
             }
 
             #page-content-wrapper {
@@ -323,7 +319,7 @@
                     </div>
                     <div class="card-body">
                         <div id="tablaContainer" class="table-responsive">
-                            </div>
+                        </div>
                     </div>
                 </div>
                 {% else %}
@@ -359,8 +355,10 @@
         const currentUserEmail = "{{ user.correo }}";
 
         // IMPORTANT: Define the base URL for your product page
-        // This should match the route you configured in productos_page.py
-        const PRODUCT_PAGE_BASE_URL = "/producto"; 
+        const PRODUCT_PAGE_BASE_URL = "/producto";
+
+        // CORRECTED: Define the base URL for the employee profile page
+        const EMPLOYEE_PROFILE_BASE_URL = "/empleado"; 
 
         window.onload = function () {
             {% if user.rango == 'admin' and user.activo %}
@@ -377,7 +375,7 @@
             document.getElementById('tituloTabla').innerText = 'Productos';
             document.getElementById('cardTituloTabla').innerText = 'Gestión de Productos';
 
-            fetch('/articulos') // This assumes your /articulos endpoint is relative to your current host
+            fetch('/articulos') 
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);
@@ -400,7 +398,7 @@
             document.getElementById('tituloTabla').innerText = 'Empleados';
             document.getElementById('cardTituloTabla').innerText = 'Gestión de Empleados';
 
-            fetch('/empleados') // This assumes your /empleados endpoint is relative to your current host
+            fetch('/empleados') 
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);
@@ -481,7 +479,7 @@
                         <td>${item.id}</td>
                         <td>${item.nombre}</td>
                         <td>${item.apellido}</td>
-                        <td>${item.correo}</td>
+                        <td><a href="${EMPLOYEE_PROFILE_BASE_URL}?empleado_id=${item.id}" class="text-primary text-decoration-none">${item.correo}</a></td>
                         <td>${item.telefono}</td>
                         <td>${item.direccion}</td>
                         <td>${item.rango}</td>
@@ -579,7 +577,7 @@
                         <td>${item.id}</td>
                         <td>${item.nombre}</td>
                         <td>${item.apellido}</td>
-                        <td>${item.correo}</td>
+                        <td><a href="${EMPLOYEE_PROFILE_BASE_URL}?empleado_id=${item.id}" class="text-primary text-decoration-none">${item.correo}</a></td>
                         <td>${item.telefono}</td>
                         <td>${item.direccion}</td>
                         <td>${item.rango}</td>
