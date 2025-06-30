@@ -10,7 +10,7 @@ ventas_page = APIRouter()
 templates = Jinja2Templates(directory="templates")
 
 # Ruta para la página del vendedor
-@ventas_page.get("/ventas", response_class=HTMLResponse)
+@ventas_page.get("/ventas", response_class=HTMLResponse, tags=["Página del vendedor"])
 async def get_ventas_page(request: Request):
     """
     Renderiza la página del vendedor.

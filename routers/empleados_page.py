@@ -11,7 +11,7 @@ empleados_page = APIRouter()
 templates = Jinja2Templates(directory="templates")
 
 # Ruta para la página de usuarios
-@empleados_page.get("/empleado", response_class=HTMLResponse)
+@empleados_page.get("/empleado", response_class=HTMLResponse, tags=["Página de un empleado"])
 async def get_product_page(request: Request, empleado_id: int):
     """
     Renderiza la página de usuarios.
@@ -33,7 +33,7 @@ async def get_product_page(request: Request, empleado_id: int):
     return templates.TemplateResponse("empleados.html", {"request": request, "user": usuario_actual, "empleado_id": empleado_id})
 
 # Ruta para modificar un empleado en visual.
-@empleados_page.get("/empleado/modificar/", response_class=HTMLResponse)
+@empleados_page.get("/empleado/modificar/", response_class=HTMLResponse, tags=["Página de modificación de empleado"])
 async def get_update_product_page(request: Request, empleado_id: int):
     """
     Renderiza la página para modificar la información de un empleado.

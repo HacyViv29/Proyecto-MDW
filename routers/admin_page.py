@@ -10,7 +10,7 @@ admin_page = APIRouter()
 templates = Jinja2Templates(directory="templates")
 
 # Ruta para la página de administración
-@admin_page.get("/admin", response_class=HTMLResponse)
+@admin_page.get("/admin", response_class=HTMLResponse, tags=["Página de administración"])
 async def get_admin_page(request: Request):
     """
     Renderiza la página de administración.

@@ -10,11 +10,11 @@ productos_page = APIRouter()
 # Instancia de Templates
 templates = Jinja2Templates(directory="templates")
 
-# Ruta para la página de administración
-@productos_page.get("/producto", response_class=HTMLResponse)
+# Ruta para la página de productos
+@productos_page.get("/producto", response_class=HTMLResponse, tags=["Página de un producto"])
 async def get_product_page(request: Request, product_id: int):
     """
-    Renderiza la página de administración.
+    Renderiza la página de productos.
     """
     usuario_actual = request.state.user
     
@@ -33,7 +33,7 @@ async def get_product_page(request: Request, product_id: int):
     return templates.TemplateResponse("productos.html", {"request": request, "user": usuario_actual, "product_id": product_id})
 
 # Ruta para modificar un producto en visual.
-@productos_page.get("/producto/modificar/", response_class=HTMLResponse)
+@productos_page.get("/producto/modificar/", response_class=HTMLResponse, tags=["Página de modificación de producto"])
 async def get_update_product_page(request: Request, product_id: int):
     """
     Renderiza la página para modificar un producto.
