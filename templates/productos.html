@@ -60,6 +60,7 @@
         }
         .admin-button {
             margin-top: 30px;
+            /* Flexbox utilities from Bootstrap will handle alignment */
         }
         .loading-spinner {
             display: flex;
@@ -161,11 +162,19 @@
                             ${product.reabasto ? '<p class="stock-warning">¡Requiere reabastecimiento!</p>' : ''}
                 `;
 
-                // Lógica para mostrar el botón de modificar basada en el rango del usuario
+                // Lógica para mostrar los botones de modificar y eliminar basada en el rango del usuario
                 if (currentUser && (currentUser.rango === "admin" || currentUser.rango === "moderador")) {
                     productHtml += `
-                            <div class="admin-button">
-                                <a href="/producto/modificar/?product_id=${product.id}" class="btn btn-primary btn-lg">Modificar datos del producto</a>
+                            <div class="admin-button d-grid gap-2 d-md-flex justify-content-md-start">
+                                <a href="/producto/modificar/?product_id=${product.id}" class="btn btn-primary btn-lg mb-2 mb-md-0">Modificar datos del producto</a>
+                    `;
+                    // Añadir botón de eliminar solo para admin
+                    if (currentUser.rango === "admin") {
+                        productHtml += `
+                                <button type="button" id="deleteProductButton" class="btn btn-danger btn-lg">Eliminar producto</button>
+                        `;
+                    }
+                    productHtml += `
                             </div>
                     `;
                 }
@@ -178,6 +187,52 @@
                 productDetailsDiv.innerHTML = productHtml;
                 productDetailsDiv.style.display = 'block'; // Mostrar el contenido
                 
+                // Adjuntar event listener para el botón de eliminar si existe (solo para admin)
+                if (currentUser && currentUser.rango === "admin") {
+                    const deleteProductButton = document.getElementById('deleteProductButton');
+                    if (deleteProductButton) {
+                        deleteProductButton.addEventListener('click', async () => {
+                            if (confirm(`¿Estás seguro de que quieres eliminar el producto "${product.nombre}" (ID: ${product.id})? Esta acción no se puede deshacer.`)) {
+                                try {
+                                    // Realiza la llamada DELETE a tu API
+                                    // MODIFICACIÓN: Cambiado a parámetro de ruta
+                                    const response = await fetch(`${API_BASE_URL}/productos/${productId}`, {
+                                        method: 'DELETE',
+                                        headers: {
+                                            'Content-Type': 'application/json'
+                                            // Si tu backend requiere un token de autorización, agrégalo aquí:
+                                            // 'Authorization': `Bearer ${currentUser.token}` 
+                                        }
+                                    });
+
+                                    const result = await response.json();
+
+                                    if (!response.ok) {
+                                        throw new Error(result.detail?.message || 'Error desconocido al eliminar el producto.');
+                                    }
+
+                                    errorMessageDiv.classList.remove('alert-danger');
+                                    errorMessageDiv.classList.add('alert-success');
+                                    errorMessageDiv.textContent = result.detail?.message || 'Producto eliminado exitosamente.';
+                                    errorMessageDiv.style.display = 'block';
+
+                                    // Redirigir después de un breve retraso
+                                    setTimeout(() => {
+                                        window.location.href = `/${currentUser.rango}`; // Redirige a la lista de productos
+                                    }, 1500); // Espera 1.5 segundos
+
+                                } catch (error) {
+                                    console.error("Error al eliminar el producto:", error);
+                                    errorMessageDiv.classList.remove('alert-success');
+                                    errorMessageDiv.classList.add('alert-danger');
+                                    errorMessageDiv.textContent = `Error al eliminar el producto: ${error.message}`;
+                                    errorMessageDiv.style.display = 'block';
+                                }
+                            }
+                        });
+                    }
+                }
+
             } catch (error) {
                 console.error("Error al cargar el producto:", error);
                 errorMessageDiv.textContent = `No se pudo cargar el producto: ${error.message}`;

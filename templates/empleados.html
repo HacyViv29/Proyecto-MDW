@@ -287,7 +287,7 @@
                             try {
                                 // Asumiendo un endpoint para eliminar por ID, por ejemplo:
                                 // DELETE /empleados/{employee_id}
-                                const response = await fetch(`${API_BASE_URL}/empleados/${employee.id}`, {
+                                const response = await fetch(`${API_BASE_URL}/usuarios/${employee.id}`, {
                                     method: 'DELETE'
                                 });
                                 const result = await response.json();
@@ -296,9 +296,11 @@
                                     throw new Error(result.detail?.message || 'Error desconocido al eliminar el empleado.');
                                 }
 
-                                alert(result.detail.message);
-                                // Redirigir al dashboard de admin después de eliminar
-                                window.location.href = `/${currentUser.rango}`; 
+                                setTimeout(() => {
+                                    alert(result.message);
+                                    // Redirigir al dashboard de admin después de eliminar
+                                    window.location.href = `/${currentUser.rango}`
+                                }, 1000); 
 
                             } catch (error) {
                                 console.error("Error al eliminar el empleado:", error);

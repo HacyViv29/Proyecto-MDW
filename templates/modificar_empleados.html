@@ -145,7 +145,7 @@
                         <i class="fas fa-arrow-left me-2"></i> Regresar
                     </a>
 
-                    <h2 class="text-center mb-5 text-light" style="position: relative; z-index: 1;">Modificar Datos del Empleado</h2>
+                    <h2 class="text-center mb-5 text-light" style="position: relative; z-index: 1;" id="formTitle">Modificar Datos del Empleado</h2>
 
                     <div class="loading-spinner" id="loading-spinner">
                         <div class="spinner-border text-info" role="status">
@@ -158,9 +158,11 @@
                     </div>
 
                     <form id="employeeForm" style="display: none; position: relative; z-index: 1;">
-                        <div class="mb-3">
+                        {# Campo de ID del Empleado - Ahora visible y controlado por JS #}
+                        <div class="mb-3" id="employeeIdGroup">
                             <label for="id" class="form-label">ID del Empleado</label>
-                            <input type="text" class="form-control" id="id" name="id" readonly>
+                            <input type="number" class="form-control" id="id" name="id" required min="1">
+                            <small class="form-text text-muted" id="idHelpText"></small>
                         </div>
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Nombre</label>
@@ -176,7 +178,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="telefono" class="form-label">Teléfono</label>
-                            <input type="tel" class="form-control" id="telefono" name="telefono">
+                            <input type="number" class="form-control" id="telefono" name="telefono"> {# Cambiado a type="number" si esperas float #}
                         </div>
                         <div class="mb-3">
                             <label for="direccion" class="form-label">Dirección</label>
@@ -200,7 +202,7 @@
                             <small class="form-text text-muted">Deja vacío para usar la imagen por defecto.</small>
                         </div>
 
-                        <button type="submit" class="btn btn-success w-100 btn-lg mt-4">Guardar Cambios</button>
+                        <button type="submit" class="btn btn-success w-100 btn-lg mt-4" id="submitButton">Guardar Cambios</button>
                     </form>
 
                     <div id="response-message" class="alert mt-3" style="display: none;"></div>
@@ -212,9 +214,9 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script>
         const API_BASE_URL = "http://127.0.0.1:8000"; 
+        const DEFAULT_PASSWORD = "$2a$12$tv6a1F/5a9NL/VEqhda7MehwTlrYrKQUfZdeLcO63dlq6eXdCvuU2";
 
         // These variables are injected by Jinja2 from your FastAPI endpoint
-        // Using 'empleado_id' as per your FastAPI endpoint definition for now
         const employeeIdFromJinja = {{ empleado_id | tojson }}; 
         const currentUser = {{ user | tojson }};
 
@@ -224,7 +226,13 @@
             const responseMessageDiv = document.getElementById('response-message');
             const permissionsMessageDiv = document.getElementById('permissions-message');
             const pageTitle = document.querySelector('title');
+            const formTitle = document.getElementById('formTitle');
             const backButton = document.getElementById('backButton');
+            const idInput = document.getElementById('id');
+            const submitButton = document.getElementById('submitButton');
+            const employeeIdGroup = document.getElementById('employeeIdGroup');
+            const idHelpText = document.getElementById('idHelpText');
+
 
             // Set the back button href
             let redirectTo = '/dashboard'; 
@@ -235,48 +243,76 @@
 
             // Check user permissions
             if (currentUser && (currentUser.rango === "admin" || currentUser.rango === "moderador")) {
-                // User has permission, proceed to load data
-                if (!employeeIdFromJinja) {
-                    loadingSpinner.style.display = 'none';
-                    showResponseMessage('Error: ID de empleado no especificado en la URL.', 'danger');
-                    pageTitle.textContent = 'Error - Modificar Empleado';
-                    return;
-                }
-
-                try {
-                    // Fetch employee data to populate the form
-                    // Assuming you have an endpoint like /empleados/id?id={employee_id} to get a single employee
-                    const response = await fetch(`${API_BASE_URL}/empleados/id?id=${employeeIdFromJinja}`);
+                if (employeeIdFromJinja === 0) {
+                    // --- Modo: Crear Nuevo Empleado ---
+                    formTitle.textContent = 'Crear Nuevo Empleado';
+                    pageTitle.textContent = 'Crear Empleado';
+                    submitButton.textContent = 'Crear Empleado';
                     
-                    if (!response.ok) {
-                        const errorData = await response.json();
-                        throw new Error(errorData.detail?.message || `Error al cargar datos del empleado: ${response.status}`);
-                    }
-
-                    const employee = await response.json();
-
-                    // Populate the form fields
-                    document.getElementById('id').value = employee.id;
-                    document.getElementById('nombre').value = employee.nombre;
-                    document.getElementById('apellido').value = employee.apellido;
-                    document.getElementById('correo').value = employee.correo;
-                    document.getElementById('telefono').value = employee.telefono;
-                    document.getElementById('direccion').value = employee.direccion;
-                    document.getElementById('rango').value = employee.rango;
-                    document.getElementById('activo').checked = employee.activo;
-                    document.getElementById('imagen').value = employee.imagen || ''; // Handle potential null/undefined image
-
-                    // Update page title
-                    pageTitle.textContent = `Modificar - ${employee.nombre} ${employee.apellido}`;
-
                     loadingSpinner.style.display = 'none';
                     employeeForm.style.display = 'block';
 
-                } catch (error) {
-                    console.error("Error al cargar el empleado para modificar:", error);
-                    loadingSpinner.style.display = 'none';
-                    showResponseMessage(`No se pudo cargar el empleado: ${error.message}`, 'danger');
-                    pageTitle.textContent = 'Error - Modificar Empleado';
+                    // Mostrar el campo ID y hacerlo editable para la creación
+                    employeeIdGroup.style.display = 'block';
+                    idInput.removeAttribute('readonly'); 
+                    idInput.value = ''; // Asegurar que esté vacío para un nuevo empleado
+                    idHelpText.textContent = 'Ingresa un ID único para el nuevo empleado.';
+
+                    // Limpiar otros campos del formulario para un nuevo empleado (si no se hace en el HTML)
+                    document.getElementById('nombre').value = '';
+                    document.getElementById('apellido').value = '';
+                    document.getElementById('correo').value = '';
+                    document.getElementById('telefono').value = '';
+                    document.getElementById('direccion').value = '';
+                    document.getElementById('rango').value = 'empleado'; // Default to 'empleado' for new
+                    document.getElementById('activo').checked = true; // Default to active
+                    document.getElementById('imagen').value = '';
+
+
+                } else {
+                    // --- Modo: Modificar Empleado Existente ---
+                    formTitle.textContent = 'Modificar Datos del Empleado';
+                    submitButton.textContent = 'Guardar Cambios';
+
+                    // Mostrar el campo ID, hacerlo de solo lectura y llenarlo con el ID existente
+                    employeeIdGroup.style.display = 'block';
+                    idInput.setAttribute('readonly', true); 
+                    idHelpText.textContent = 'El ID del empleado no se puede modificar.';
+
+                    try {
+                        // Fetch employee data to populate the form
+                        const response = await fetch(`${API_BASE_URL}/empleados/id?id=${employeeIdFromJinja}`);
+                        
+                        if (!response.ok) {
+                            const errorData = await response.json();
+                            throw new Error(errorData.detail?.message || `Error al cargar datos del empleado: ${response.status}`);
+                        }
+
+                        const employee = await response.json();
+
+                        // Populate the form fields
+                        idInput.value = employee.id;
+                        document.getElementById('nombre').value = employee.nombre;
+                        document.getElementById('apellido').value = employee.apellido;
+                        document.getElementById('correo').value = employee.correo;
+                        document.getElementById('telefono').value = employee.telefono;
+                        document.getElementById('direccion').value = employee.direccion;
+                        document.getElementById('rango').value = employee.rango;
+                        document.getElementById('activo').checked = employee.activo;
+                        document.getElementById('imagen').value = employee.imagen || ''; // Handle potential null/undefined image
+
+                        // Update page title
+                        pageTitle.textContent = `Modificar - ${employee.nombre} ${employee.apellido}`;
+
+                        loadingSpinner.style.display = 'none';
+                        employeeForm.style.display = 'block';
+
+                    } catch (error) {
+                        console.error("Error al cargar el empleado para modificar:", error);
+                        loadingSpinner.style.display = 'none';
+                        showResponseMessage(`No se pudo cargar el empleado: ${error.message}`, 'danger');
+                        pageTitle.textContent = 'Error - Modificar Empleado';
+                    }
                 }
             } else {
                 // User does not have permission
@@ -289,45 +325,73 @@
             employeeForm.addEventListener('submit', async (event) => {
                 event.preventDefault(); // Prevent default form submission
 
+                responseMessageDiv.style.display = 'none'; // Ocultar mensajes anteriores
+                responseMessageDiv.classList.remove('alert-success', 'alert-danger');
+
                 const formData = new FormData(employeeForm);
                 const employeeData = Object.fromEntries(formData.entries());
 
                 // Convert checkbox value to boolean
                 employeeData.activo = employeeForm.elements['activo'].checked;
                 
-                // Ensure ID is a number, as your Usuario Pydantic model likely expects an int for 'id'
-                employeeData.id = parseInt(employeeData.id);
+                // Convert telefono to float (as per schema)
+                employeeData.telefono = parseFloat(employeeData.telefono) || null; // Convert to number, or null if empty/invalid
+
+                let method = 'PUT';
+                let url = `${API_BASE_URL}/usuarios/`; // Default for PUT and POST
+
+                // Validar el ID para la creación
+                employeeData.id = parseInt(employeeData.id); // Parse ID from input for both cases
+
+                if (employeeIdFromJinja === 0) { // If in creation mode
+                    method = 'POST';
+                    employeeData.password = DEFAULT_PASSWORD; // Add default password for new users
+                    if (isNaN(employeeData.id) || employeeData.id <= 0) {
+                        showResponseMessage('El ID del empleado debe ser un número positivo para la creación.', 'danger');
+                        return;
+                    }
+                } else {
+                    // For update, ensure ID is valid
+                    if (isNaN(employeeData.id) || employeeData.id <= 0) {
+                        showResponseMessage('El ID del empleado no es válido para la modificación.', 'danger');
+                        return;
+                    }
+                }
 
                 // For fields that might be empty strings from the form but should be null in your DB (if applicable)
-                // Adjust based on your Usuario Pydantic model's optional fields
-                if (employeeData.telefono === "") employeeData.telefono = null;
                 if (employeeData.direccion === "") employeeData.direccion = null;
                 if (employeeData.imagen === "") employeeData.imagen = null;
 
                 try {
-                    // Send the entire employeeData object as the body to the /usuarios/ endpoint
-                    const response = await fetch(`${API_BASE_URL}/usuarios/`, { // Endpoint is /usuarios/
-                        method: 'PUT',
+                    const response = await fetch(url, { 
+                        method: method,
                         headers: {
                             'Content-Type': 'application/json'
                         },
-                        body: JSON.stringify(employeeData) // Send the full Usuario object
+                        body: JSON.stringify(employeeData) 
                     });
 
                     const result = await response.json();
 
                     if (!response.ok) {
-                        // If the server returns a non-200 status, it's an error
-                        throw new Error(result.detail?.message || `Error al actualizar: ${response.status}`);
+                        throw new Error(result.detail?.message || `Error: ${response.status}`);
                     }
 
-                    // Success response is usually HTTP 200 OK
-                    showResponseMessage(result.detail?.message || 'Empleado actualizado exitosamente.', 'success');
-                    // Optionally, redirect after a short delay
-                    setTimeout(() => window.location.href = `/empleado?empleado_id=${employeeData.id}`, 900); 
+                    const successMessage = result.detail?.message || (employeeIdFromJinja === 0 ? 'Empleado creado exitosamente.' : 'Empleado actualizado exitosamente.');
+                    showResponseMessage(successMessage, 'success');
+                    
+                    // Redirect after a short delay
+                    setTimeout(() => {
+                        if (employeeIdFromJinja === 0) {
+                             // Redirect to the newly created employee's view or dashboard
+                             window.location.href = `/empleado?empleado_id=${employeeData.id}`; 
+                        } else {
+                             window.location.href = `/empleado?empleado_id=${employeeData.id}`; // Redirect to view modified employee
+                        }
+                    }, 900); 
 
                 } catch (error) {
-                    console.error("Error al actualizar el empleado:", error);
+                    console.error("Error al procesar el empleado:", error);
                     showResponseMessage(`Error al guardar cambios: ${error.message}`, 'danger');
                 }
             });
