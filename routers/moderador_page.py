@@ -10,7 +10,7 @@ moderador_page = APIRouter()
 templates = Jinja2Templates(directory="templates")
 
 # Ruta para la página del moderador
-@moderador_page.get("/moderador", response_class=HTMLResponse)
+@moderador_page.get("/moderador", response_class=HTMLResponse, tags=["Página del moderador"])
 async def get_moderador_page(request: Request):
     """
     Renderiza la página del moderador.
